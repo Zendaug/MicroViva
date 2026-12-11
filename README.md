@@ -1,36 +1,55 @@
 These are instructions for setting up the QR Micro Viva within a Qualtrics survey.
 
-Preparing the Micro Viva
+**You will need**: access to your Canvas unit and Qualtrics, plus three files: QRTemplate.csv, QR_Micro_Viva.qsf and QR Code Scores.xlsx.
+
+Download the student list from Canvas
 --
 
-1. In Qualtrics, go to Directories, and click on the "Create a list" button. Enter a name for your list (e.g., "My List").
-
-2. Click on the "Upload a file" option, and upload the "QRTemplate.csv" file. These dummy records will be used to create the unique QR code links to the survey.
-
-3. Create a second list, and click on the "Upload a file" option. This time, you should upload a real list of your students. It should contain an Email field and (optionally) FirstName and LastName. Give the list a name (e.g., "My Students").
-
-4. In the main Qualtrics screen, click on the "Create a new project" button. Select "Survey". Give your survey a name (e.g., "My Micro Viva").
-
-5. Under the "How do you want to start your survey", select "Import a QSF" file. Select the "QR_Micro_Viva.qsf" file.
-
-6. In your survey, click on the "Survey Flow" button. Look for the "Branch on Successful Authentication" box. Under "Authenticate Using Contact", select your contact list of students (e.g., "My Students").
-
-7. Next, click on the "Distributions" tab. Choose the "Generate a trackable link for each contact" button.
-
-8. Under the "Generate Links" box, select your contact list (e.g., "My List"). Set the expiry date for the end of the semester. Click on the "Generate Links" button, and download the CSV file containing the links.
-
-9. Go to https://tbednall.pythonanywhere.com. Select the CSV file, and click "Generate & download Word document". This will create the QR codes, to be distributed to students.
+This list authenticates students in Qualtrics, so any QR token a student claims is linked to their credentials.
+1.	In Canvas, open your teaching unit and go to **Course Analytics**.
+2.	Click **Download** and extract students.csv from the downloaded .zip file.
+3.	Open students.csv in Excel and create a new column called **Email**. A student's email address is their SIS Id plus @student.swin.edu.au. For example, if the SIS Id is in column L, use =L2&"@student.swin.edu.au" and fill it down. (Check which column holds "SIS Id" in your file.)
+4.	Copy the Email column and **paste it as values** so the formulas become plain text.
+5.	Delete every column except **Sortable name** and **Email**.
+6.	Save as a CSV (e.g., Student List.csv).
 
 
-Grading the QR Code Assignment
+Create the two contact lists in Qualtrics
 --
 
-1. Once the QR Micro Viva assignment is completed, download the survey response data from Qualtrics.
+You need two lists in Qualtrics' **Directories** section. One holds student credentials, and the other tracks each unique QR token.
+Student list
+1.	Go to **Directories**, click **Create a list**, and name it (e.g., "Students for MGT10000 HS1-2028").
+2.	Choose **Upload a file** and upload your student CSV.
+QR token list
+1.	Go to **Directories**, click **Create a list**, and name it (e.g., "QR Codes for MGT10000 HS1-2028").
+2.	Choose **Upload a file** and upload QRTemplate.csv. These placeholder records are used to generate the unique QR code links.
 
-2. In the "QR Code Scores" Excel spreadsheet, replace the "QR Data" with the survey response data.
+Set up the Micro Viva survey
+--
+1.	On the Qualtrics home page, click **Create a new project** and select **Survey**.
+2.	Name your survey (e.g., "My Micro Viva").
+3.	Under **How do you want to start your survey?**, select **Import a QSF file** and choose QR_Micro_Viva.qsf.
+4.	Open **Survey Flow** and find the **Branch on Successful Authentication** block. Under **Authenticate Using Contact**, select your student list. Click Apply to save.
+5.	Go to the **Distributions** tab and choose **Generate a trackable link** for each contact.
+6.	In the **Generate Links** box, select your QR token list (not the student list). Set the expiry date to the end of semester, click **Generate Links**, and download the CSV of links.
 
-3. In the "Students" worksheet, specify the dates in which you are counting the QR codes (these may correspond to the weeks of your academic semester).
+Create the QR codes
+--
+1.	Go to https://tbednall.pythonanywhere.com, select the CSV of links, and click **Generate & download Word document**.
+2.	Print the document and cut out the QR codes.
+3.	Bring them to class and distribute them to students using your own criteria.
 
-4. Drag down any formulas to calculate the scores for all of your students. Implement any manual adjustments to the scoring (e.g., capping the number of contributions per week).
-
-5. Upload the final (total) score into your learning management system.
+Grade the assignment
+--
+1.	When the assignment is complete (or you wish to provide the students with an interim score), download the survey responses from Qualtrics.
+2.	In QR Code Scores.xlsx, replace the contents of the **QR Data** worksheet with the survey response data.
+3.	In the **Settings** worksheet, adjust the following as needed: 
+*	the maximum possible score
+*	the maximum number of tokens a student can earn per week
+*	the score associated with each token count
+*	the feedback shown to students
+*	Avg Score Calculated Over # Weeks: the final mark is the average of each student's top-scoring weeks, and this sets how many weeks are counted
+4.	In the **Students** worksheet, enter the start date of each week of the semester. The spreadsheet uses these dates to count the tokens claimed in each week.
+5.	Fill the formulas down to cover all students, then make any manual adjustments (e.g., capping contributions per week).
+6.	Upload the final total score and the associated comments to Canvas (columns AA and AB).
